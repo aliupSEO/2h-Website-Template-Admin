@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "admin": {
+    "email": "admin@2hwebsolutions.com",
+    "name": "Site Admin",
+    "passwordHash": "7a91996d5565aaa233557147393ecc14:974a21ab223bd205b919cd7e2c45c77ed3e81cbb5c276fa29ce11d3c6fa992c3791f8061d8195037fa5e198f762278ed57ca3e5010300165d5a713f340407af4"
+  },
+  "settings": {
+    "siteName": "2H Websolutions",
+    "tagline": "Modern digital experiences built fast",
+    "siteUrl": "http://localhost:3000",
+    "logoUrl": "",
+    "accentColor": "#c6f532",
+    "footerText": "© 2026 2H Websolutions. All rights reserved.",
+    "contactEmail": "admin@2hwebsolutions.com",
+    "maintenanceMode": false,
+    "showAdminLink": true,
+    "seoTitle": "2H Websolutions — Ready to Build",
+    "seoDescription": "Next.js CMS template with built-in admin panel, media library, and dynamic pages.",
+    "ogImage": "",
+    "socialLinks": {
+      "linkedin": "",
+      "instagram": "",
+      "twitter": "",
+      "github": "",
+      "facebook": ""
+    },
+    "faviconUrl": "",
+    "secondaryColor": "#18181b",
+    "backgroundColor": "#050506",
+    "textColor": "#fafafa"
+  },
+  "landing": {
+    "statusLabel": "Website Ready",
+    "badge": "2H Websolutions",
+    "headline": "Ready to Launch",
+    "subheadline": "Manage your pages, photos, videos, and messages from one simple dashboard.",
+    "primaryCtaLabel": "Open Admin Panel",
+    "primaryCtaHref": "/admin",
+    "secondaryCtaLabel": "Contact Team",
+    "secondaryCtaHref": "#contact",
+    "heroImage": "",
+    "features": [
+      {
+        "id": "feat-1",
+        "title": "Customize Brand",
+        "description": "Update your website name, logo, colors, and contact details in Settings."
+      },
+      {
+        "id": "feat-2",
+        "title": "Add Your Pages",
+        "description": "Create and publish pages, write blog posts, and upload photos or videos."
+      },
+      {
+        "id": "feat-3",
+        "title": "Go Live",
+        "description": "Share your website with visitors and manage all inquiries from your inbox."
+      }
+    ],
+    "contactTitle": "Stay in the loop",
+    "contactSubtitle": "Have a question or want early access before launch? Reach out directly and we will respond quickly.",
+    "contactEmail": "admin@2hwebsolutions.com"
+  },
+  "pages": [
+    {
+      "id": "page-home",
+      "title": "Home",
+      "slug": "home",
+      "excerpt": "Manage your pages, photos, videos, and messages from one simple dashboard.",
+      "content": "# Ready to Launch\n\nWelcome to your Next.js CMS website. Edit this page using the standard Page Editor, customize your SEO settings, or upload hero images directly from the media library.",
+      "coverImage": "",
+      "status": "published",
+      "showInNav": true,
+      "navOrder": 0,
+      "seoTitle": "2H Websolutions — Ready to Build",
+      "seoDescription": "Next.js CMS template with built-in admin panel, media library, and dynamic pages.",
+      "focusKeyword": "nextjs cms",
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "updatedAt": "2026-12-21T10:00:00.000Z"
+    }
+  ],
+  "posts": [],
+  "leads": [],
+  "sections": [],
+  "navigation": {
+    "headerLinks": [
+      {
+        "id": "nav-home",
+        "label": "Home",
+        "href": "/"
+      }
+    ],
+    "headerCtaLabel": "Contact",
+    "headerCtaHref": "#contact",
+    "footerLinks": [
+      {
+        "id": "foot-home",
+        "label": "Home",
+        "href": "/"
+      }
+    ]
+  },
+  "media": []
+}
