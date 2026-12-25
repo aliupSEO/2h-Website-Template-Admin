@@ -650,7 +650,7 @@ export function PageEditor({ mode, initialPage }: PageEditorProps) {
                     required
                     value={title}
                     onChange={(e) => handleTitleChange(e.target.value)}
-                    placeholder="e.g. About Us, Pricing, Contact"
+                    placeholder="e.g. Services, Pricing, Contact"
                     className={cn(HUB_FIELD_CLASS, "h-9 text-sm font-medium")}
                   />
                 </div>
@@ -671,7 +671,7 @@ export function PageEditor({ mode, initialPage }: PageEditorProps) {
                         setSlugTouched(true);
                         setSlug(slugify(e.target.value));
                       }}
-                      placeholder="about-us"
+                      placeholder="services"
                       className="h-9 w-full bg-transparent px-2.5 font-mono text-xs text-white outline-none"
                     />
                   </div>

@@ -350,7 +350,7 @@ export function SectionsManager({ initialSections, pages }: Props) {
                         onChange={(e) =>
                           updateAt(idx, { pageSlug: e.target.value })
                         }
-                        placeholder="/ or about"
+                        placeholder="home or services"
                         className={HUB_FIELD_CLASS}
                       />
                     </div>

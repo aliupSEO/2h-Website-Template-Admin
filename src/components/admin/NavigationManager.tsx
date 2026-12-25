@@ -155,7 +155,7 @@ export function NavigationManager({ initialNavigation }: Props) {
                   onChange={(e) =>
                     updateLink("headerLinks", idx, { href: e.target.value })
                   }
-                  placeholder="/about"
+                  placeholder="/contact"
                   className={cn(HUB_FIELD_CLASS, "h-9 text-xs")}
                 />
                 <button

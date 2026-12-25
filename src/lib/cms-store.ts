@@ -115,22 +115,6 @@ function createDefaultDatabase(): CmsDatabase {
         createdAt: "2026-12-01T10:00:00.000Z",
         updatedAt: "2026-12-21T10:00:00.000Z",
       },
-      {
-        id: "page-about",
-        title: "About",
-        slug: "about",
-        excerpt: "Who we are and what we build.",
-        content:
-          "# About\n\nThis is a starter About page. Replace this copy with your studio story.",
-        coverImage: "",
-        status: "published",
-        showInNav: true,
-        navOrder: 1,
-        seoTitle: `About — ${defaultSiteName}`,
-        seoDescription: `Learn more about ${defaultSiteName}.`,
-        createdAt: "2026-12-01T10:00:00.000Z",
-        updatedAt: "2026-12-21T10:00:00.000Z",
-      },
     ],
     posts: [
       {
@@ -157,7 +141,6 @@ function createDefaultDatabase(): CmsDatabase {
     navigation: {
       headerLinks: [
         { id: "nav-home", label: "Home", href: "/" },
-        { id: "nav-about", label: "About", href: "/about" },
       ],
       headerCtaLabel: "Contact",
       headerCtaHref: "#contact",

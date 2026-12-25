@@ -1,10 +1,58 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { CheckCircle2, Wand2, XCircle } from "lucide-react";
 import { getSeoReport, stripHtml } from "@/lib/seo-score";
 import { HUB_ELEVATED_CARD_CLASS, HUB_FIELD_CLASS } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
+
+function SeoLengthBox({
+  label,
+  length,
+  max,
+  okMin,
+  children,
+}: {
+  label: string;
+  length: number;
+  max: number;
+  okMin: number;
+  children: ReactNode;
+}) {
+  const over = length > max;
+  const ok = length >= okMin && !over;
+  const tone = over ? "#ef4444" : ok ? "#c6f532" : "#f59e0b";
+
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between">
+        <label className="text-[10px] font-semibold tracking-[0.14em] text-white/45 uppercase">
+          {label}
+        </label>
+        <span
+          className="font-mono text-[10px] font-bold"
+          style={{ color: tone }}
+        >
+          {length}/{max}
+        </span>
+      </div>
+      <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#141414] focus-within:border-primary/50">
+        <div className="px-3.5 py-2.5">{children}</div>
+        <div className="px-3.5 pb-2.5">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.12]">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{
+                width: `${Math.min(100, Math.round((length / max) * 100))}%`,
+                backgroundColor: tone,
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export interface RankMathSeoPanelProps {
   pageTitle: string;
@@ -199,98 +247,48 @@ export function RankMathSeoPanel({
         </div>
 
         {/* SEO Title */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">SEO Title</label>
-            <span
-              className={cn(
-                "font-mono text-[10px] font-bold",
-                effectiveTitle.length > 60
-                  ? "text-red-400"
-                  : effectiveTitle.length >= 25
-                    ? "text-primary"
-                    : "text-white/45"
-              )}
-            >
-              {effectiveTitle.length}/60
-            </span>
-          </div>
+        <SeoLengthBox
+          label="SEO Title"
+          length={effectiveTitle.length}
+          max={60}
+          okMin={25}
+        >
           {readOnly ? (
-            <div className="rounded-xl border border-white/[0.08] bg-[#141414] px-3 py-2.5 text-xs leading-relaxed text-white/90">
+            <p className="text-xs leading-relaxed text-white/90">
               {seoTitle || pageTitle || <span className="text-white/35">Not set</span>}
-            </div>
+            </p>
           ) : (
             <input
               type="text"
               value={seoTitle}
               onChange={(e) => onSeoTitleChange?.(e.target.value)}
               placeholder={pageTitle || "Page title for Google"}
-              className={cn(HUB_FIELD_CLASS, "h-9 text-xs")}
+              className="h-8 w-full bg-transparent text-xs text-white outline-none placeholder:text-white/35"
             />
           )}
-          <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
-            <div
-              className="h-full rounded-full transition-all"
-              style={{
-                width: `${Math.min(100, Math.round((effectiveTitle.length / 60) * 100))}%`,
-                backgroundColor:
-                  effectiveTitle.length > 60
-                    ? "#ef4444"
-                    : effectiveTitle.length >= 25
-                      ? "#c6f532"
-                      : "#f59e0b",
-              }}
-            />
-          </div>
-        </div>
+        </SeoLengthBox>
 
         {/* Meta Description */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-              Meta Description
-            </label>
-            <span
-              className={cn(
-                "font-mono text-[10px] font-bold",
-                effectiveDesc.length > 160
-                  ? "text-red-400"
-                  : effectiveDesc.length >= 100
-                    ? "text-primary"
-                    : "text-white/45"
-              )}
-            >
-              {effectiveDesc.length}/160
-            </span>
-          </div>
+        <SeoLengthBox
+          label="Meta Description"
+          length={effectiveDesc.length}
+          max={160}
+          okMin={100}
+        >
           {readOnly ? (
-            <div className="rounded-xl border border-white/[0.08] bg-[#141414] px-3 py-2.5 text-xs leading-relaxed text-white/80">
+            <p className="text-xs leading-relaxed text-white/80">
               {seoDescription || <span className="text-white/35">Not set</span>}
-            </div>
+            </p>
           ) : (
             <textarea
               rows={3}
               value={seoDescription}
               onChange={(e) => onSeoDescriptionChange?.(e.target.value)}
               placeholder="Short summary for Google search..."
-              className="w-full rounded-xl bg-[#141414] p-2.5 text-xs text-white outline outline-1 outline-white/[0.12] placeholder:text-white/35 focus:outline-primary/60"
+              className="w-full resize-none bg-transparent text-xs text-white outline-none placeholder:text-white/35"
             />
           )}
-          <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
-            <div
-              className="h-full rounded-full transition-all"
-              style={{
-                width: `${Math.min(100, Math.round((effectiveDesc.length / 160) * 100))}%`,
-                backgroundColor:
-                  effectiveDesc.length > 160
-                    ? "#ef4444"
-                    : effectiveDesc.length >= 100
-                      ? "#c6f532"
-                      : "#f59e0b",
-              }}
-            />
-          </div>
-        </div>
+        </SeoLengthBox>
 
         {/* SEO Checklist */}
         <details open={readOnly} className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141414]">

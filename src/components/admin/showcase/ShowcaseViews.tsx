@@ -15,10 +15,8 @@ import {
   Layers,
   Link2,
   Lock,
-  Mail,
   Monitor,
   Newspaper,
-  Palette,
   Smartphone,
   Sparkles,
   type LucideIcon,
@@ -33,7 +31,6 @@ import {
 } from "@/lib/surfaces";
 import {
   HOMEPAGE_BLOCKS,
-  SERVICE_ICON_CYCLE,
   type BlockSource,
 } from "@/lib/site-inventory";
 import type {
@@ -165,8 +162,71 @@ export function DataTable({
 const TD = "px-4 py-3 align-top text-white/75";
 const EMPTY = "text-white/35";
 
-function pageHref(slug: string): string {
+export function pageHref(slug: string): string {
   return slug === "home" ? "/" : `/${slug}`;
+}
+
+export function PagePreviewCard({ page }: { page: CmsPage }) {
+  const href = pageHref(page.slug);
+
+  return (
+    <Link
+      href={`/admin/pages/${page.id}`}
+      className="group relative block h-[290px] overflow-hidden rounded-[1.5rem] border border-white/[0.1] bg-[#111111] transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_16px_44px_-16px_rgba(198,245,50,0.22)]"
+    >
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0e0e0e]">
+        <iframe
+          src={href}
+          title={`Preview of ${page.title}`}
+          tabIndex={-1}
+          loading="lazy"
+          className="h-[300%] w-[300%] origin-top-left scale-[0.3334] border-0 bg-white"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
+      </div>
+
+      <span
+        className={cn(
+          "absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase shadow-md",
+          page.status === "published"
+            ? "bg-primary text-black"
+            : "bg-[#262626] text-white/80"
+        )}
+      >
+        <span
+          className={cn(
+            "size-1.5 rounded-full",
+            page.status === "published" ? "bg-black" : "bg-white/50"
+          )}
+        />
+        {page.status === "published" ? "LIVE" : "DRAFT"}
+      </span>
+
+      <span className="absolute top-3.5 right-3.5 z-10 flex size-8 items-center justify-center rounded-full bg-[#141414]/90 text-white/80 shadow-md transition-colors group-hover:bg-primary group-hover:text-black">
+        <ArrowUpRight className="size-4" />
+      </span>
+
+      <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/[0.12] bg-[#1a1a1a]/92 p-3 backdrop-blur-md">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-black shadow-sm">
+            <FileText className="size-4" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="truncate text-sm font-bold text-white transition-colors group-hover:text-primary">
+              {page.title}
+            </h3>
+            <p className="truncate font-mono text-[11px] text-white/55">{href}</p>
+            <p className="text-[10px] text-white/40">
+              Edited {formatDate(page.updatedAt)}
+            </p>
+          </div>
+        </div>
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2a2a2a] text-white/80 transition-colors group-hover:bg-primary group-hover:text-black">
+          <Eye className="size-4" />
+        </span>
+      </div>
+    </Link>
+  );
 }
 
 function SmallLink({ href, label }: { href: string; label: string }) {
@@ -208,72 +268,9 @@ export function PagesView({ pages }: { pages: CmsPage[] }) {
       />
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {sorted.map((page) => {
-          const href = pageHref(page.slug);
-          return (
-            <Link
-              key={page.id}
-              href={`/admin/pages/${page.id}`}
-              className="group relative block h-[290px] overflow-hidden rounded-[1.5rem] border border-white/[0.1] bg-[#111111] transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_16px_44px_-16px_rgba(198,245,50,0.22)]"
-            >
-              {/* Scaled live page preview */}
-              <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0e0e0e]">
-                <iframe
-                  src={href}
-                  title={`Preview of ${page.title}`}
-                  tabIndex={-1}
-                  loading="lazy"
-                  className="h-[300%] w-[300%] origin-top-left scale-[0.3334] border-0 bg-white"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
-              </div>
-
-              {/* Top-left LIVE / DRAFT pill */}
-              <span
-                className={cn(
-                  "absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase shadow-md",
-                  page.status === "published"
-                    ? "bg-primary text-black"
-                    : "bg-[#262626] text-white/80"
-                )}
-              >
-                <span
-                  className={cn(
-                    "size-1.5 rounded-full",
-                    page.status === "published" ? "bg-black" : "bg-white/50"
-                  )}
-                />
-                {page.status === "published" ? "LIVE" : "DRAFT"}
-              </span>
-
-              {/* Top-right expand icon */}
-              <span className="absolute top-3.5 right-3.5 z-10 flex size-8 items-center justify-center rounded-full bg-[#141414]/90 text-white/80 shadow-md transition-colors group-hover:bg-primary group-hover:text-black">
-                <ArrowUpRight className="size-4" />
-              </span>
-
-              {/* Bottom floating info bar */}
-              <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/[0.12] bg-[#1a1a1a]/92 p-3 backdrop-blur-md">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-black shadow-sm">
-                    <FileText className="size-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="truncate text-sm font-bold text-white transition-colors group-hover:text-primary">
-                      {page.title}
-                    </h3>
-                    <p className="truncate font-mono text-[11px] text-white/55">{href}</p>
-                    <p className="text-[10px] text-white/40">
-                      Edited {formatDate(page.updatedAt)}
-                    </p>
-                  </div>
-                </div>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2a2a2a] text-white/80 transition-colors group-hover:bg-primary group-hover:text-black">
-                  <Eye className="size-4" />
-                </span>
-              </div>
-            </Link>
-          );
-        })}
+        {sorted.map((page) => (
+          <PagePreviewCard key={page.id} page={page} />
+        ))}
       </div>
     </div>
   );
@@ -426,105 +423,6 @@ export function NavigationView({ navigation }: { navigation: NavigationConfig })
             </tr>
           ))}
         </DataTable>
-      </Panel>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*                                  Landing                                   */
-/* -------------------------------------------------------------------------- */
-
-export function LandingView({ landing }: { landing: LandingConfig }) {
-  return (
-    <div className="space-y-6">
-      <AdminPremiumHeader
-        icon={Sparkles}
-        title="Landing"
-        eyebrow="Read-only view"
-        badgeLabel="View only"
-        stats={[
-          { label: "features", value: landing.features.length },
-          { label: "contact email", value: landing.contactEmail ? "set" : "missing" },
-        ]}
-      />
-
-      <Panel title="Hero" description="The first screen of the homepage." icon={Sparkles}>
-        <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
-          <div className="space-y-3">
-            <Pill tone="on">{landing.statusLabel || "No status label"}</Pill>
-            <p className="text-xs text-white/50">Badge: {landing.badge || "—"}</p>
-            <h3 className="text-xl font-semibold tracking-tight text-white">{landing.headline}</h3>
-            <p className="text-sm leading-relaxed text-white/65">{landing.subheadline}</p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Pill>
-                {landing.primaryCtaLabel} → {landing.primaryCtaHref}
-              </Pill>
-              <Pill>
-                {landing.secondaryCtaLabel} → {landing.secondaryCtaHref}
-              </Pill>
-            </div>
-          </div>
-          <div className={cn(HUB_ELEVATED_INSET_CLASS, "rounded-2xl border border-white/[0.08] p-4")}>
-            <p className="text-[10px] font-semibold tracking-[0.14em] text-white/40 uppercase">Hero image</p>
-            <p className="mt-2 font-mono text-[11px] break-all text-white/65">
-              {landing.heroImage || "Using default in code"}
-            </p>
-            {landing.heroImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={landing.heroImage}
-                alt={landing.headline}
-                className="mt-3 aspect-[4/3] w-full rounded-xl object-cover"
-              />
-            ) : null}
-          </div>
-        </div>
-      </Panel>
-
-      <Panel
-        title="Features"
-        description="Service cards. Each card's icon is assigned by its position."
-        icon={Palette}
-      >
-        <DataTable head={["#", "Icon", "Title", "Description"]}>
-          {landing.features.map((feature, index) => {
-            const entry = SERVICE_ICON_CYCLE[index % SERVICE_ICON_CYCLE.length];
-            const Icon = entry.icon;
-            return (
-              <tr key={feature.id}>
-                <td className={TD}>{index + 1}</td>
-                <td className={TD}>
-                  <span className="inline-flex items-center gap-2">
-                    <span className={cn(HUB_ICON_WELL_CLASS, "flex size-8 items-center justify-center rounded-lg text-white/75")}>
-                      <Icon className="size-4" />
-                    </span>
-                    <span className="font-mono text-[11px] text-white/55">{entry.name}</span>
-                  </span>
-                </td>
-                <td className={cn(TD, "font-medium text-white")}>{feature.title}</td>
-                <td className={cn(TD, "max-w-md")}>{feature.description}</td>
-              </tr>
-            );
-          })}
-        </DataTable>
-      </Panel>
-
-      <Panel title="Contact block" description="Heading and email on the contact section." icon={Mail}>
-        <dl className="grid gap-3 md:grid-cols-3">
-          <div className={cn(HUB_ELEVATED_INSET_CLASS, "rounded-2xl border border-white/[0.08] p-4")}>
-            <dt className="text-[10px] font-semibold tracking-[0.14em] text-white/40 uppercase">Title</dt>
-            <dd className="mt-2 text-sm text-white">{landing.contactTitle}</dd>
-          </div>
-          <div className={cn(HUB_ELEVATED_INSET_CLASS, "rounded-2xl border border-white/[0.08] p-4 md:col-span-2")}>
-            <dt className="text-[10px] font-semibold tracking-[0.14em] text-white/40 uppercase">Subtitle</dt>
-            <dd className="mt-2 text-xs leading-relaxed text-white/70">{landing.contactSubtitle}</dd>
-          </div>
-          <div className={cn(HUB_ELEVATED_INSET_CLASS, "rounded-2xl border border-white/[0.08] p-4 md:col-span-3")}>
-            <dt className="text-[10px] font-semibold tracking-[0.14em] text-white/40 uppercase">Email</dt>
-            <dd className="mt-2 font-mono text-sm text-white">{landing.contactEmail}</dd>
-          </div>
-        </dl>
       </Panel>
     </div>
   );
@@ -769,7 +667,6 @@ export function PageDetailView({
   const pageSections = [...sections]
     .filter((s) => s.pageSlug === page.slug)
     .sort((a, b) => a.order - b.order);
-  const showLanding = page.slug === "home" && landing;
   const pagePosts =
     (page.slug === "home" || page.slug === "blog") && posts ? posts : [];
 

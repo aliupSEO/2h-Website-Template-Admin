@@ -178,27 +178,29 @@ function LengthMeter({ label, length, min, max }: { label: string; length: numbe
   const ok = length >= min && length <= max;
   const tone = ok ? "#c6f532" : length > max ? "#f87171" : "#fbbf24";
   return (
-    <div className="min-w-0 flex-1 rounded-xl bg-white/[0.03] px-3.5 py-3 outline outline-1 outline-white/[0.06]">
-      <div className="mb-2 flex items-center justify-between text-[11px]">
+    <div className="min-w-0 flex-1 overflow-hidden rounded-xl bg-white/[0.03] outline outline-1 outline-white/[0.06]">
+      <div className="flex items-center justify-between px-3.5 pt-3 text-[11px]">
         <span className="font-medium text-white/55">{label}</span>
         <span className="font-semibold tabular-nums" style={{ color: tone }}>
           {length}
           <span className="text-white/30"> / {max}</span>
         </span>
       </div>
-      <div className="relative h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-        <span
-          className="absolute inset-y-0 rounded-full bg-white/[0.06]"
-          style={{ left: `${(min / max) * 100}%`, right: 0 }}
-        />
-        <span
-          className="absolute inset-y-0 left-0 rounded-full"
-          style={{
-            width: `${Math.min(100, (length / max) * 100)}%`,
-            background: `linear-gradient(90deg, ${tone}99, ${tone})`,
-            boxShadow: `0 0 8px ${tone}66`,
-          }}
-        />
+      <div className="px-3.5 pt-2.5 pb-3">
+        <div className="relative h-1.5 overflow-hidden rounded-full bg-white/[0.12]">
+          <span
+            className="absolute inset-y-0 rounded-full bg-white/[0.06]"
+            style={{ left: `${(min / max) * 100}%`, right: 0 }}
+          />
+          <span
+            className="absolute inset-y-0 left-0 rounded-full"
+            style={{
+              width: `${Math.min(100, (length / max) * 100)}%`,
+              background: `linear-gradient(90deg, ${tone}99, ${tone})`,
+              boxShadow: `0 0 8px ${tone}66`,
+            }}
+          />
+        </div>
       </div>
     </div>
   );

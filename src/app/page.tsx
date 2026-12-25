@@ -152,7 +152,7 @@ export default async function HomePage() {
           {settings.showAdminLink ? (
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-zinc-100 transition-all hover:border-primary/50 hover:bg-primary/15 hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-zinc-100 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
             >
               <Lock className="size-3.5" />
               Admin Panel
@@ -164,7 +164,7 @@ export default async function HomePage() {
       {/* Main centered single-page splash */}
       <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center overflow-hidden px-6 py-4 text-center sm:py-6">
         {/* Pulsing status pill */}
-        <div className="relative mb-5 inline-flex items-center gap-2.5 rounded-full border border-primary/35 bg-primary/[0.09] px-4 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-[0_0_32px_-8px_rgba(198,245,50,0.55)] backdrop-blur-md">
+        <div className="relative mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#1a1a1a] px-4 py-1.5 text-xs font-semibold tracking-wide text-white">
           <span className="relative flex size-2">
             <span
               className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75"
@@ -237,21 +237,13 @@ export default async function HomePage() {
                 <Link
                   key={feature.id || index}
                   href={href}
-                  className="group relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.055] to-white/[0.015] p-5 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_18px_45px_-18px_rgba(198,245,50,0.35)]"
+                  className="group relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.055] to-white/[0.015] p-5 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-white/20"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_10%_0%,rgba(198,245,50,0.12)_0%,transparent_60%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                  />
                   <div className="relative flex items-center justify-between">
-                    <span className="inline-flex items-center rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-bold text-primary">
+                    <span className="inline-flex items-center rounded-md border border-white/[0.1] bg-[#1a1a1a] px-2 py-0.5 font-mono text-[11px] font-bold text-primary">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex size-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-400 transition-colors group-hover:border-primary/35 group-hover:bg-primary/10 group-hover:text-primary">
+                    <span className="flex size-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#1a1a1a] text-zinc-400 transition-colors group-hover:border-white/20 group-hover:text-white">
                       <Icon className="size-4" />
                     </span>
                   </div>

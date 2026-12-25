@@ -14,6 +14,7 @@ export default async function AdminOverviewPage() {
       sections={db.sections}
       media={db.media}
       leads={db.leads}
+      landing={db.landing}
       adminEmail={credentials?.email ?? ""}
     />
   );

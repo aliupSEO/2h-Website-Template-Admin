@@ -24,7 +24,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
-  Sparkles,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,7 +37,6 @@ type NavItem = {
 
 const ADMIN_NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { href: "/admin/landing", label: "Landing", icon: Sparkles },
   { href: "/admin/pages", label: "Pages", icon: FileText },
   { href: "/admin/seo", label: "SEO", icon: Globe },
   { href: "/admin/media", label: "Media Library", icon: ImageIcon },
@@ -214,11 +212,6 @@ export function AdminShell({
           )}
           aria-label="Admin navigation"
         >
-          {!isCollapsed ? (
-            <p className="mb-2 px-3 text-[10px] font-semibold tracking-[0.14em] text-white/35 uppercase">
-              Workspace
-            </p>
-          ) : null}
           <ul
             ref={isMobile ? undefined : listRef}
             className="relative flex w-full flex-col gap-1"
@@ -280,35 +273,37 @@ export function AdminShell({
 
         <div className="border-t border-white/[0.07] p-3 pb-4">
           {!isCollapsed ? (
-            <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#222222] px-3 py-2.5">
+            <a
+              href="https://2hwebsolutions.com"
+              target="_blank"
+              rel="noreferrer"
+              className="group flex flex-col gap-2.5 rounded-2xl border border-white/[0.08] bg-[#1f1f1f] px-3.5 py-3 transition-colors hover:border-white/20"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo-2h.png"
                 alt="2H Web Solutions"
-                className="h-6 w-auto shrink-0 object-contain"
+                className="h-8 w-auto max-w-full object-contain object-left"
               />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-white">
-                  2H Web Solutions
-                </p>
-                <p className="truncate text-[10px] text-white/45">
-                  Powered by 2H
-                </p>
-              </div>
-              <span
-                className="size-2 shrink-0 rounded-full bg-primary"
-                title="Online"
-              />
-            </div>
+              <span className="flex items-center justify-between gap-2">
+                <span className="whitespace-nowrap text-[11px] font-medium text-white/45">
+                  Powered by 2H Websolutions
+                </span>
+                <ExternalLink className="size-3.5 shrink-0 text-white/30 transition-colors group-hover:text-white/70" />
+              </span>
+            </a>
           ) : (
-            <div
-              className="flex justify-center py-1"
+            <a
+              href="https://2hwebsolutions.com"
+              target="_blank"
+              rel="noreferrer"
               title="2H Web Solutions"
+              className="flex justify-center py-1"
             >
-              <span className="text-sm font-bold tracking-tight text-primary">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-[11px] font-bold tracking-tight text-black">
                 2H
               </span>
-            </div>
+            </a>
           )}
         </div>
       </>

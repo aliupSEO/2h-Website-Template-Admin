@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const AGENT_PROMPT = `When building or updating pages in this Next.js CMS Template:
 1. Store ALL editable page text, headings, buttons, and image URLs inside data/cms-data.json (under "pages", "sections", "landing", "navigation", and "settings").
 2. Use readCmsDb() / getSectionsByPageSlug(slug) from "@/lib/cms-store" in Server Components (or GET /api/cms/content) so every page renders live from the CMS.
-3. Never hardcode final client text or images in JSX if the user should be able to edit them from /admin -> Page Sections, Pages, Landing Page, Navigation, or Media Library.`;
+3. Never hardcode final client text or images in JSX if the user should be able to edit them from /admin -> Page Sections, Pages, Navigation, or Media Library.`;
 
 type Props = {
   counts: {
@@ -70,7 +70,6 @@ export function AgentGuidePanel({ counts }: Props) {
               { method: "PUT", path: "/api/admin/sections", desc: "Update all page sections (text & images)" },
               { method: "PUT", path: "/api/admin/navigation", desc: "Update header & footer links" },
               { method: "POST", path: "/api/admin/pages", desc: "Create a new CMS page" },
-              { method: "PUT", path: "/api/admin/landing", desc: "Update landing page hero & steps" },
               { method: "POST", path: "/api/admin/media", desc: "Upload images to Media Library" },
             ].map((ep) => (
               <div

@@ -9,7 +9,8 @@ export const generateCmsPageSlugParams = async () => {
     .map((page) => page.slug.trim())
     .filter((slug) => slug.length > 0 && slug !== "home")
     .map((slug) => ({ slug }));
-  return withFallback(slugs, { slug: "about" });
+  // Static export requires at least one [slug] path even when no extra CMS pages exist.
+  return withFallback(slugs, { slug: "_" });
 };
 
 export const generateCmsPostSlugParams = async () => {
