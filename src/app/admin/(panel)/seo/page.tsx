@@ -8,7 +8,7 @@ export default async function AdminSeoPage() {
       pages={db.pages}
       sections={db.sections}
       landing={db.landing}
-      siteUrl={db.settings.siteUrl}
+      siteUrl={db.settings.siteUrl || ""}
     />
   );
 }

@@ -7,9 +7,10 @@ import { HUB_CARD_WASH_TOP, HUB_ELEVATED_CARD_CLASS } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 
 const AGENT_PROMPT = `When building or updating pages in this Next.js CMS Template:
-1. Store ALL editable page text, headings, buttons, and image URLs inside data/cms-data.json (under "pages", "sections", "landing", "navigation", and "settings").
-2. Use readCmsDb() / getSectionsByPageSlug(slug) from "@/lib/cms-store" in Server Components (or GET /api/cms/content) so every page renders live from the CMS.
-3. Never hardcode final client text or images in JSX if the user should be able to edit them from /admin -> Page Sections, Pages, Navigation, or Media Library.`;
+1. Store ALL editable page text, headings, buttons, and image URLs inside data/cms-data.json (under "pages", "media", and "settings").
+2. Use readCmsDb() from "@/lib/cms-store" in Server Components so every page renders live from the CMS.
+3. Never add admin sidebar tabs. Only Dashboard, Pages, SEO, Media Library, and Settings exist. Do not create Landing, Sections, or Navigation admin pages.
+4. Always run npm run build. The site is a static export (output: "export").`;
 
 type Props = {
   counts: {
@@ -66,11 +67,10 @@ export function AgentGuidePanel({ counts }: Props) {
           </p>
           <div className="mt-4 space-y-2.5 font-mono text-xs">
             {[
-              { method: "GET", path: "/api/cms/content", desc: "Public read-only JSON of all live site content" },
-              { method: "PUT", path: "/api/admin/sections", desc: "Update all page sections (text & images)" },
-              { method: "PUT", path: "/api/admin/navigation", desc: "Update header & footer links" },
-              { method: "POST", path: "/api/admin/pages", desc: "Create a new CMS page" },
-              { method: "POST", path: "/api/admin/media", desc: "Upload images to Media Library" },
+              { method: "GET", path: "/admin/pages", desc: "View and inspect CMS pages" },
+              { method: "GET", path: "/admin/seo", desc: "Rank Math scores and Google previews" },
+              { method: "GET", path: "/admin/media", desc: "Media library" },
+              { method: "GET", path: "/admin/settings", desc: "Brand, contact, and site settings" },
             ].map((ep) => (
               <div
                 key={ep.path}

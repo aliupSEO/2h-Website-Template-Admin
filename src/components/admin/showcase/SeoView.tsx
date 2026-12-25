@@ -375,7 +375,7 @@ export function SeoView({
 }: {
   pages: CmsPage[];
   sections: PageSection[];
-  landing: LandingConfig;
+  landing?: LandingConfig;
   siteUrl: string;
 }) {
   const cleanUrl = siteUrl.replace(/\/+$/, "");
@@ -511,7 +511,7 @@ export function SeoView({
             report={report}
             host={host}
             siteUrl={cleanUrl}
-            defaultOpen={i === 0}
+            defaultOpen={false}
           />
         ))}
       </div>

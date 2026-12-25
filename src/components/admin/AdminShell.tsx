@@ -26,6 +26,7 @@ import {
   Settings,
   X,
 } from "lucide-react";
+import { clearAdminSession } from "@/lib/admin-client-auth";
 import { cn } from "@/lib/utils";
 
 type NavItem = {
@@ -51,8 +52,10 @@ type AdminShellProps = {
 };
 
 function isNavActive(item: NavItem, pathname: string): boolean {
-  if (item.exact) return pathname === item.href;
-  return pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const path = pathname.replace(/\/+$/, "") || "/";
+  const href = item.href.replace(/\/+$/, "") || "/";
+  if (item.exact) return path === href;
+  return path === href || path.startsWith(`${href}/`);
 }
 
 function getInitials(name: string, email: string): string {
@@ -128,7 +131,8 @@ export function AdminShell({
 
   const handleSignOut = async () => {
     setSigningOut(true);
-    router.push("/");
+    clearAdminSession();
+    router.push("/admin/login");
   };
 
   const initials = getInitials(user.name, user.email);

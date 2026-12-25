@@ -56,17 +56,17 @@ export const HOMEPAGE_BLOCKS: HomepageBlock[] = [
   {
     name: "Header navigation",
     source: "CMS",
-    content: "Navigation: header links and header CTA",
+    content: "Settings and cms-data.json header links",
   },
   {
     name: "Hero",
     source: "CMS",
-    content: "Pages (home) title and subtitle; Landing: status, badge, headline, subheadline, CTAs",
+    content: "Pages (home) title and subtitle; homepage headline, CTAs",
   },
   {
     name: "Hero image slider",
     source: "CMS + code fallback",
-    content: "Landing hero image; studio photos are fixed in code",
+    content: "Home page cover/hero image; studio photos are fixed in code",
   },
   {
     name: "Stats strip",
@@ -81,7 +81,7 @@ export const HOMEPAGE_BLOCKS: HomepageBlock[] = [
   {
     name: "Services",
     source: "CMS + code fallback",
-    content: "Landing features (title, description); service images and icons are fixed in code",
+    content: "Home page feature cards; service images and icons are fixed in code",
   },
   {
     name: "Case studies",
@@ -111,11 +111,11 @@ export const HOMEPAGE_BLOCKS: HomepageBlock[] = [
   {
     name: "Contact",
     source: "CMS",
-    content: "Landing: contact title, subtitle, email; submissions land in Leads Inbox",
+    content: "Settings contact email and homepage contact copy",
   },
   {
     name: "Footer",
     source: "CMS",
-    content: "Settings: footer text and social links; Navigation: footer links",
+    content: "Settings: footer text and social links",
   },
 ];

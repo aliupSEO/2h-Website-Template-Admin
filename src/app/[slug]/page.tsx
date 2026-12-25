@@ -117,7 +117,7 @@ export default async function DynamicCmsPage({ params }: PageProps) {
             />
           </div>
 
-          {/* Dynamic CMS Sections managed from /admin/sections */}
+          {/* Optional CMS sections from data/cms-data.json */}
           {pageSections.length > 0 ? (
             <div className="mt-10 space-y-6">
               {pageSections.map((section) => (

@@ -1,4 +1,4 @@
-import { AdminShell } from "@/components/admin/AdminShell";
+import { AdminAuthGate } from "@/components/admin/AdminAuthGate";
 import { readCmsDb } from "@/lib/cms-store";
 
 export default async function AdminPanelLayout({
@@ -9,12 +9,11 @@ export default async function AdminPanelLayout({
   const db = await readCmsDb();
 
   return (
-    <AdminShell
+    <AdminAuthGate
       siteName={db.settings.siteName}
       logoUrl={db.settings.logoUrl}
-      user={{ email: db.admin.email, name: db.admin.name }}
     >
       {children}
-    </AdminShell>
+    </AdminAuthGate>
   );
 }
