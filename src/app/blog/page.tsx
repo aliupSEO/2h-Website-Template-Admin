@@ -6,8 +6,6 @@ import { getPublishedNavPages, readCmsDb } from "@/lib/cms-store";
 import { HUB_ELEVATED_CARD_CLASS } from "@/lib/surfaces";
 import { cn, formatDate } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
-
 export default async function BlogIndexPage() {
   const [db, navPages] = await Promise.all([readCmsDb(), getPublishedNavPages()]);
   const posts = db.posts

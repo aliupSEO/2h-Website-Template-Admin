@@ -6,10 +6,11 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { getPostBySlug, getPublishedNavPages, readCmsDb } from "@/lib/cms-store";
 import { renderMarkdownToHtml } from "@/lib/markdown";
+import { generateCmsPostSlugParams } from "@/lib/static-params";
 import { HUB_CARD_WASH_TOP, HUB_ELEVATED_CARD_CLASS } from "@/lib/surfaces";
 import { cn, formatDate } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const generateStaticParams = generateCmsPostSlugParams;
 
 type Props = { params: Promise<{ slug: string }> };
 

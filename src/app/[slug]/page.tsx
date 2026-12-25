@@ -5,7 +5,6 @@ import { ArrowLeft, Calendar } from "lucide-react";
 import { HeroImageSlider } from "@/components/site/HeroImageSlider";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { getAdminSession } from "@/lib/auth";
 import {
   getPageBySlug,
   getPublishedNavPages,
@@ -13,14 +12,14 @@ import {
   readCmsDb,
 } from "@/lib/cms-store";
 import { renderMarkdownToHtml } from "@/lib/markdown";
+import { generateCmsPageSlugParams } from "@/lib/static-params";
 import { HUB_CARD_WASH_TOP, HUB_ELEVATED_CARD_CLASS } from "@/lib/surfaces";
 import { cn, formatDate } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const generateStaticParams = generateCmsPageSlugParams;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ preview?: string }>;
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -41,9 +40,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function DynamicCmsPage({ params, searchParams }: PageProps) {
+export default async function DynamicCmsPage({ params }: PageProps) {
   const { slug } = await params;
-  const query = await searchParams;
   const [db, navPages, page, pageSections] = await Promise.all([
     readCmsDb(),
     getPublishedNavPages(),
@@ -51,16 +49,8 @@ export default async function DynamicCmsPage({ params, searchParams }: PageProps
     getSectionsByPageSlug(slug),
   ]);
 
-  if (!page) {
+  if (!page || page.status !== "published") {
     notFound();
-  }
-
-  const isPreview = query.preview === "1";
-  if (page.status !== "published") {
-    const session = isPreview ? await getAdminSession() : null;
-    if (!session) {
-      notFound();
-    }
   }
 
   const html = renderMarkdownToHtml(page.content);
@@ -76,20 +66,6 @@ export default async function DynamicCmsPage({ params, searchParams }: PageProps
         />
 
         <article className="relative mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-          {page.status !== "published" ? (
-            <div className="mb-6 flex items-center justify-between rounded-xl border border-primary/35 bg-primary/10 px-4 py-2.5 text-xs text-primary">
-              <span>
-                <strong>Draft Preview</strong> — Only visible because you are signed in to /admin.
-              </span>
-              <Link
-                href={`/admin/pages/${page.id}`}
-                className="font-semibold underline underline-offset-4"
-              >
-                Edit Page
-              </Link>
-            </div>
-          ) : null}
-
           <Link
             href="/"
             className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#1a1a1a] px-3.5 py-1.5 text-xs font-medium text-white/75 transition-colors hover:border-white/25 hover:text-white"

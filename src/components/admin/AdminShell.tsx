@@ -38,6 +38,7 @@ type NavItem = {
 
 const ADMIN_NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { href: "/admin/landing", label: "Landing", icon: Sparkles },
   { href: "/admin/pages", label: "Pages", icon: FileText },
   { href: "/admin/seo", label: "SEO", icon: Globe },
   { href: "/admin/media", label: "Media Library", icon: ImageIcon },
@@ -129,9 +130,7 @@ export function AdminShell({
 
   const handleSignOut = async () => {
     setSigningOut(true);
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/admin/login");
-    router.refresh();
+    router.push("/");
   };
 
   const initials = getInitials(user.name, user.email);

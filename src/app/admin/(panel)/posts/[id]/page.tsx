@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { PostDetailView } from "@/components/admin/showcase/ShowcaseViews";
 import { readCmsDb } from "@/lib/cms-store";
+import { generateCmsPostIdParams } from "@/lib/static-params";
+
+export const generateStaticParams = generateCmsPostIdParams;
 
 export default async function AdminPostDetailPage({
   params,

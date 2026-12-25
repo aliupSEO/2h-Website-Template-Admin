@@ -18,8 +18,6 @@ import {
 } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
-
 const STEP_ICONS = [SlidersHorizontal, Layers, Rocket];
 const STEP_HREFS = ["/admin/settings", "/admin/pages", "/admin"];
 

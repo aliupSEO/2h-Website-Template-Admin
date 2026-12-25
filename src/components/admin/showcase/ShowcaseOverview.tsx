@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
   LayoutDashboard,
   Settings,
+  Sparkles,
 } from "lucide-react";
 import { AdminPremiumHeader } from "@/components/admin/AdminPremiumHeader";
 import { Panel } from "@/components/admin/showcase/ShowcaseViews";
@@ -42,6 +43,12 @@ export function ShowcaseOverview({
   const sortedPages = [...pages].sort((a, b) => a.navOrder - b.navOrder);
 
   const areas = [
+    {
+      href: "/admin/landing",
+      label: "Landing",
+      icon: Sparkles,
+      detail: "Homepage hero, features, and contact block",
+    },
     {
       href: "/admin/pages",
       label: "Pages",
